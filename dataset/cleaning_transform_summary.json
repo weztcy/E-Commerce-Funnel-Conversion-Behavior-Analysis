@@ -1,0 +1,60 @@
+{
+  "events_cleaning": {
+    "raw_rows": 2756101,
+    "cleaned_rows": 2755641,
+    "exact_duplicates_removed": 460,
+    "duplicates_removed_by_event": {
+      "addtocart": 366,
+      "view": 94
+    },
+    "raw_event_counts": {
+      "view": 2664312,
+      "addtocart": 69332,
+      "transaction": 22457
+    },
+    "cleaned_event_counts": {
+      "view": 2664218,
+      "addtocart": 68966,
+      "transaction": 22457
+    },
+    "unique_visitors": 1407580,
+    "unique_items": 235061,
+    "unique_transactions": 17672,
+    "p99_outlier_visitors_count": 12704,
+    "extreme_visitors_ge100_count": 417,
+    "extreme_visitors_ge100_events": 159740
+  },
+  "item_properties_extraction": {
+    "raw_categoryid_rows": 788214,
+    "cleaned_categoryid_rows": 788214,
+    "categoryid_duplicates_removed": 0,
+    "items_with_category_snapshot": 417053,
+    "raw_available_rows": 1503639,
+    "cleaned_available_rows": 1503639,
+    "available_duplicates_removed": 0,
+    "items_with_available_snapshot": 417053
+  },
+  "session_and_enrichment": {
+    "total_sessions": 1761675,
+    "sessions_with_view": 1755781,
+    "sessions_with_addtocart": 43924,
+    "sessions_with_transaction": 14297,
+    "single_event_bounce_sessions": 1378963,
+    "events_with_categoryid": 2500065,
+    "events_without_categoryid": 255576,
+    "events_with_root_category": 2500065,
+    "events_with_availability": 2500065,
+    "events_available_1": 1515249,
+    "events_available_0": 984816
+  },
+  "derived_table_row_counts": {
+    "category_tree_cleaned": 1669,
+    "item_category_snapshots": 788214,
+    "item_availability_snapshots": 1503639,
+    "events_cleaned": 2755641,
+    "sessions_transformed": 1761675,
+    "visitor_funnel_summary": 1407580,
+    "category_funnel_summary": 1148,
+    "daily_funnel_metrics": 139
+  }
+}

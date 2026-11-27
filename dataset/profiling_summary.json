@@ -1,0 +1,206 @@
+{
+  "events": {
+    "file": "events.csv",
+    "rows": 2756101,
+    "columns": [
+      "timestamp",
+      "visitorid",
+      "event",
+      "itemid",
+      "transactionid"
+    ],
+    "dtypes": {
+      "timestamp": "int64",
+      "visitorid": "int64",
+      "event": "string",
+      "itemid": "int64",
+      "transactionid": "string"
+    },
+    "exact_duplicates": 460,
+    "subset_duplicates_no_txid": 460,
+    "null_counts": {
+      "timestamp": 0,
+      "visitorid": 0,
+      "event": 0,
+      "itemid": 0,
+      "transactionid": 2733644
+    },
+    "event_counts": {
+      "view": 2664312,
+      "addtocart": 69332,
+      "transaction": 22457
+    },
+    "unique_visitors": 1407580,
+    "unique_items": 235061,
+    "unique_transactions": 17672,
+    "txid_nonnull_on_non_tx": 0,
+    "txid_null_on_tx": 0,
+    "invalid_timestamp_le_0": 0,
+    "negative_visitorid": 0,
+    "negative_itemid": 0,
+    "timestamp_min_ms": 1430622004384,
+    "timestamp_max_ms": 1442545187788,
+    "datetime_min_utc": "2015-05-03T03:00:04.384000+00:00",
+    "datetime_max_utc": "2015-09-18T02:59:47.788000+00:00",
+    "visitor_events_stats": {
+      "count": 1407580.0,
+      "mean": 1.9580421716705267,
+      "std": 12.580492491019244,
+      "min": 1.0,
+      "25%": 1.0,
+      "50%": 1.0,
+      "75%": 2.0,
+      "90%": 3.0,
+      "95%": 5.0,
+      "99%": 13.0,
+      "max": 7757.0
+    },
+    "item_events_stats": {
+      "count": 235061.0,
+      "mean": 11.725045839165153,
+      "std": 37.032100844678496,
+      "min": 1.0,
+      "25%": 1.0,
+      "50%": 3.0,
+      "75%": 9.0,
+      "90%": 25.0,
+      "95%": 47.0,
+      "99%": 143.0,
+      "max": 3412.0
+    },
+    "raw_event_item_set_sample_count": 235061
+  },
+  "category_tree": {
+    "file": "category_tree.csv",
+    "rows": 1669,
+    "columns": [
+      "categoryid",
+      "parentid"
+    ],
+    "dtypes": {
+      "categoryid": "int64",
+      "parentid": "float64"
+    },
+    "null_counts": {
+      "categoryid": 0,
+      "parentid": 25
+    },
+    "exact_duplicates": 0,
+    "duplicate_categoryid": 0,
+    "root_categories_count": 25,
+    "unique_categories": 1669,
+    "orphan_parent_ids_not_in_categoryid": 0,
+    "self_loops": 0,
+    "depth_distribution": {
+      "0": 25,
+      "1": 174,
+      "2": 702,
+      "3": 665,
+      "4": 90,
+      "5": 13
+    }
+  },
+  "item_properties": {
+    "files": [
+      "item_properties_part1.csv",
+      "item_properties_part2.csv"
+    ],
+    "rows_per_file": {
+      "item_properties_part1.csv": 10999999,
+      "item_properties_part2.csv": 9275903
+    },
+    "total_rows": 20275902,
+    "columns": [
+      "timestamp",
+      "itemid",
+      "property",
+      "value"
+    ],
+    "null_counts": {
+      "timestamp": 0,
+      "itemid": 0,
+      "property": 0,
+      "value": 0
+    },
+    "unique_items": 417053,
+    "unique_properties": 1104,
+    "top_15_properties": [
+      {
+        "property": "888",
+        "count": 3000398
+      },
+      {
+        "property": "790",
+        "count": 1790516
+      },
+      {
+        "property": "available",
+        "count": 1503639
+      },
+      {
+        "property": "categoryid",
+        "count": 788214
+      },
+      {
+        "property": "6",
+        "count": 631471
+      },
+      {
+        "property": "283",
+        "count": 597419
+      },
+      {
+        "property": "776",
+        "count": 574220
+      },
+      {
+        "property": "678",
+        "count": 481966
+      },
+      {
+        "property": "364",
+        "count": 476486
+      },
+      {
+        "property": "202",
+        "count": 448938
+      },
+      {
+        "property": "839",
+        "count": 417239
+      },
+      {
+        "property": "917",
+        "count": 417227
+      },
+      {
+        "property": "764",
+        "count": 417053
+      },
+      {
+        "property": "159",
+        "count": 417053
+      },
+      {
+        "property": "112",
+        "count": 417053
+      }
+    ],
+    "categoryid_rows": 788214,
+    "items_with_categoryid": 417053,
+    "unique_categoryid_values_in_props": 1242,
+    "available_rows": 1503639,
+    "timestamp_min_ms": 1431226800000,
+    "timestamp_max_ms": 1442113200000,
+    "datetime_min_utc": "2015-05-10T03:00:00+00:00",
+    "datetime_max_utc": "2015-09-13T03:00:00+00:00"
+  },
+  "cross_file_integrity": {
+    "event_items_total": 235061,
+    "event_items_in_item_properties": 185246,
+    "event_items_missing_from_item_properties": 49815,
+    "event_items_with_categoryid": 185246,
+    "event_items_without_categoryid": 49815,
+    "category_values_in_props_not_in_category_tree": 30
+  }
+}
