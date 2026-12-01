@@ -76,7 +76,7 @@ All ten analytical stages were executed sequentially and documented across dedic
 
 ## Data Cleaning
 
-Data cleaning was executed via [02_clean_and_transform.py](script/02_clean_and_transform.py) while keeping all raw CSV sources unmodified. Automated validation in [cleaning_transform_summary.json](dataset/cleaning_transform_summary.json) confirmed zero remaining exact duplicates and 100% transaction ID integrity across 2,755,641 cleaned events.
+Data cleaning was executed via [02_clean_and_transform.py](scripts/02_clean_and_transform.py) while keeping all raw CSV sources unmodified. Automated validation in [cleaning_transform_summary.json](dataset/cleaning_transform_summary.json) confirmed zero remaining exact duplicates and 100% transaction ID integrity across 2,755,641 cleaned events.
 
 | Issue Identified | Scope / Volume | Cleaning Action | Outcome |
 | :--- | :--- | :--- | :--- |
@@ -93,7 +93,7 @@ Data cleaning was executed via [02_clean_and_transform.py](script/02_clean_and_t
 
 ## Data Transformation & Preparation
 
-Transformation operations in [02_clean_and_transform.py](script/02_clean_and_transform.py) reconstructed behavioral sessions, resolved category hierarchies, enriched events with point-in-time stock status, and materialized four analytical Parquet marts.
+Transformation operations in [02_clean_and_transform.py](scripts/02_clean_and_transform.py) reconstructed behavioral sessions, resolved category hierarchies, enriched events with point-in-time stock status, and materialized four analytical Parquet marts.
 
 | Transformation | Input Grain | Output Table | Key Engineered Fields |
 | :--- | :--- | :--- | :--- |
@@ -110,7 +110,7 @@ Transformation operations in [02_clean_and_transform.py](script/02_clean_and_tra
 
 ## Statistical Analysis
 
-Formal hypothesis tests and distribution analyses were implemented in [03_eda_and_analysis.py](script/03_eda_and_analysis.py) using `scipy.stats` to evaluate temporal differences, category heterogeneity, stock availability associations, and session engagement depth. Because behavioral log data is observational, all test results demonstrate statistical association rather than direct causality.
+Formal hypothesis tests and distribution analyses were implemented in [03_eda_and_analysis.py](scripts/03_eda_and_analysis.py) using `scipy.stats` to evaluate temporal differences, category heterogeneity, stock availability associations, and session engagement depth. Because behavioral log data is observational, all test results demonstrate statistical association rather than direct causality.
 
 | Hypothesis / Comparison | Test Method | Sample / Scope | Test Statistic | p-value | Result Summary |
 | :--- | :--- | :--- | ---: | ---: | :--- |
@@ -122,7 +122,7 @@ Formal hypothesis tests and distribution analyses were implemented in [03_eda_an
 | **Session Depth vs. Transaction** | Spearman ($\rho$) | `300,000` randomly sampled sessions (`seed=42`) | $\rho = 0.186$ (duration) / `0.087` (views) | $< 0.0001$ | Positive monotonic association between exploration time/depth and conversion |
 
 ```python
-# Verified statistical testing snippet from script/03_eda_and_analysis.py
+# Verified statistical testing snippet from scripts/03_eda_and_analysis.py
 wk_ct = pd.crosstab(sessions["is_weekend"], sessions["has_tx"])
 chi2_wk, p_wk, _, _ = stats.chi2_contingency(wk_ct)
 
@@ -169,9 +169,9 @@ flowchart LR
     H --> I["Next.js Dark-Mode Analytics Dashboard"]
 ```
 
-1. **Profiling (`script/01_profile_data.py`):** Audits schema integrity, null counts, exact duplicates, category tree depth, and cross-file item coverage into `dataset/profiling_summary.json`.
-2. **Cleaning & Sessionization (`script/02_clean_and_transform.py`):** Deduplicates events, constructs 30-minute sessions, resolves category hierarchies, performs backward `merge_asof` snapshot joins, and writes eight Parquet tables alongside `dataset/cleaning_transform_summary.json`.
-3. **EDA & Statistical Modeling (`script/03_eda_and_analysis.py`):** Computes multi-grain KPIs, outlier sensitivity checks, time-to-convert quantiles, Chi-Square/Mann-Whitney/Spearman tests, and category/item bottlenecks into `dataset/analysis_results.json`.
+1. **Profiling (`scripts/01_profile_data.py`):** Audits schema integrity, null counts, exact duplicates, category tree depth, and cross-file item coverage into `dataset/profiling_summary.json`.
+2. **Cleaning & Sessionization (`scripts/02_clean_and_transform.py`):** Deduplicates events, constructs 30-minute sessions, resolves category hierarchies, performs backward `merge_asof` snapshot joins, and writes eight Parquet tables alongside `dataset/cleaning_transform_summary.json`.
+3. **EDA & Statistical Modeling (`scripts/03_eda_and_analysis.py`):** Computes multi-grain KPIs, outlier sensitivity checks, time-to-convert quantiles, Chi-Square/Mann-Whitney/Spearman tests, and category/item bottlenecks into `dataset/analysis_results.json`.
 4. **Interactive Serving (`dashboard/python/`):** Exposes filtered analytical aggregations through FastAPI and renders them in a responsive dark-mode Next.js dashboard.
 
 ## Dashboard
@@ -340,13 +340,13 @@ To reproduce the analytical pipeline from raw CSVs or launch the interactive Nex
    ```bash
    python -m venv .venv
    .venv\Scripts\activate
-   pip install -r script/requirements.txt
+   pip install -r scripts/requirements.txt
    ```
 2. **Run data profiling, cleaning, sessionization, and statistical analysis sequentially:**
    ```bash
-   python script/01_profile_data.py
-   python script/02_clean_and_transform.py
-   python script/03_eda_and_analysis.py
+   python scripts/01_profile_data.py
+   python scripts/02_clean_and_transform.py
+   python scripts/03_eda_and_analysis.py
    ```
 3. **Start the FastAPI analytical backend service (port `8000`):**
    ```bash
